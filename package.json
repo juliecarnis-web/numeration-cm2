@@ -1,0 +1,15 @@
+{
+  "name": "numeration-cm2",
+  "version": "0.7.1",
+  "private": true,
+  "description": "Application web d'entraînement à la numération pour le CM2.",
+  "scripts": {
+    "test": "node tests/run.mjs && node tests/gen.mjs && node tests/qcm.mjs && node tests/prof.mjs",
+    "start": "npx --yes serve public",
+    "apercu": "node tools/bundle.mjs",
+    "chiffrer": "node tools/chiffrer.mjs",
+    "verifier": "node tools/verifier.mjs",
+    "test:navigateur": "python3 tests/e2e.py && python3 tests/e2e_ecrans.py && python3 tests/e2e_train.py && python3 tests/e2e_tni.py && python3 tests/e2e_classe.py && python3 tests/e2e_qcm.py && python3 tests/e2e_prof.py && python3 tests/e2e_bex.py"
+  },
+  "license": "UNLICENSED"
+}
