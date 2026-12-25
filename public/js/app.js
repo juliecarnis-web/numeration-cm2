@@ -66,7 +66,8 @@ function home() {
 // Démarrage direct depuis l'accueil « Je révise, je mémorise » (voir hub.js).
 function hubRoute(path) {
   const ctx = { setView, mount };
-  if (path === 'catalogue') { hubCatalogue(NOTIONS.filter((n) => GEN[n.n])); return true; }
+  // Bonus proposés dans « Je révise, je mémorise » (même carte que sur la page d'accueil de l'appli).
+  if (path === 'catalogue') { hubCatalogue(NOTIONS.filter((n) => GEN[n.n]), [{ id: 'bonus1', titre: 'Un nombre, plusieurs représentations', texte: 'À manipuler' }]); return true; }
   if (path === '' || path === 'accueil') { mount(null); setView(hubDoneHtml(), { title: 'Terminé' }); hubSend('fini'); return true; }
   const p = params(), id = p.get('n');
   if (!p.has('auto') || !byId[id]) return false;
