@@ -1,0 +1,23 @@
+// node tests/pont.mjs : le pont avec « Dans ma classe ! » (js/pont-prof.js, js/pont-appli.js).
+import { readFileSync } from 'node:fs';
+let ok = 0, ko = 0; const t = (c, m) => { if (c) ok++; else { ko++; console.log('✗', m); } };
+const lire = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const src = lire('public/js/pont-prof.js'), code = src.replace(/^\s*\/\/.*$/gm, '');
+t(!/['"]\*['"]/.test(code), 'jamais de message vers *');
+t(!/localStorage|sessionStorage|document\.cookie|console\./.test(code), 'rien n’est enregistré ni affiché');
+const orig = JSON.parse(src.match(/ORIGINES = (\[.*?\])/)[1].replaceAll("'", '"'));
+t(orig.length >= 1 && orig.every((o) => /^https:\/\/[a-z0-9.-]+$/.test(o)), 'origines exactes, en https');
+t(/e\.source !== window\.parent \|\| !ORIGINES\.includes\(e\.origin\)/.test(code), 'source et origine vérifiées');
+t((lire('public/js/app.js').match(/pont-prof/g) || []).length === 1, 'une seule ligne ajoutée dans app.js');
+t(/-prof'/.test(lire('public/js/coffre.js').match(/const SESSION = .*/)[0]), 'la clé de l’appli est bien celle que le pont empêche d’enregistrer');
+globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} };
+const { APPLI } = await import('../public/js/pont-appli.js');
+const C = APPLI.chapitres();
+t(C.length > 0 && C.every((c) => c.length === 2 && c.every((x) => typeof x === 'string' && x)), 'chapitres');
+t(typeof APPLI.ouvrir.apprendre.adresse(C[0][0]) === 'string' && typeof APPLI.ouvrir.classe.adresse(C[0][0]) === 'string', 'leçon et « En classe »');
+const prof = lire('public/js/prof.js');
+t(['id="pplay"', 'id="pprint"', 'profCfg', 'class="xex'].every((x) => prof.includes(x)), 'les boutons « Projeter » et « Préparer le PDF » utilisés par le pont existent');
+const L = APPLI.exercices({ CHAPITRES: {}, EXERCICES: [{ n: '104', items: [{ P: { champs: [] } }] }] });
+t(L.length === 1 && L[0].chapitre === '10' && C.some(([id]) => id === L[0].chapitre) && typeof L[0].titre === 'string', 'exercice rangé dans le bon chapitre');
+t(APPLI.ouvrir.classe.prefs.length > 0 && typeof APPLI.store.setPref === 'function' && /function simple\(/.test(code) && /simple\(reglages\.prefs/.test(code), '« En classe » : réglages contrôlés avant d’être appliqués');
+console.log(`${ko ? '' : '✓ '}${ok} contrôles, ${ko} échec(s).`); process.exit(ko ? 1 : 0);

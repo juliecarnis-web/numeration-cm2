@@ -11,6 +11,7 @@ import { reviseSetup, runQcm } from './num/reviser.js';
 import { QCM } from './content/qcm.js';
 import { mountProf } from './prof.js';
 import { HUB, hubSend, hubDoneHtml, hubCatalogue } from './hub.js';
+import { PONT } from './pont-prof.js'; // pont avec « Dans ma classe ! » : inactif hors de ce site
 
 const app = document.getElementById('app');
 let current = null;

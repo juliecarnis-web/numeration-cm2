@@ -232,3 +232,9 @@ Retiré, car ajouté sans demande ou refusé : récapitulatif imprimable de fin 
 6. Espace enseignant (aperçu, mot de passe de test) : projeter 54, 78 et 125 ; préparer une fiche ; regarder la BEX d'un exercice par chapitre (« 00, 10, 20… »).
 7. Sur votre site ou en local : imprimer une BEX en recto verso, retournement sur le bord court.
 8. Le hub : envoyer son fichier ou son adresse pour y ajouter l'application (étape 8 au plus tard).
+
+## Pont avec « Dans ma classe ! »
+Trois changements seulement : `public/js/pont-prof.js` (commun à toutes les applis), `public/js/pont-appli.js` (propre à cette appli) et une ligne d'import dans `public/js/app.js`.
+Le pont est inactif quand l'appli est ouverte normalement. Il n'obéit qu'à l'adresse écrite dans `ORIGINES` (`pont-prof.js`), et ne donne les exercices qu'avec le mot de passe de l'espace enseignant, qui n'est enregistré nulle part.
+La fiche (PDF, modelage) et la projection d'un exercice sont celles de l'appli : le pont utilise ses boutons « Préparer le PDF » et « Projeter au TNI » (`#pprint`, `#pplay`) et la classe `.xex`. Garder ces noms si `prof.js` change.
+Tests : `node tests/pont.mjs`.
